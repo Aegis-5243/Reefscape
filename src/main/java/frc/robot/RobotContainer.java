@@ -335,7 +335,7 @@ public class RobotContainer {
                 driveSubsystem.fineDriveToPole(pole, 0.15),
                 intake.backupCoralCommand(),
                 driveSubsystem.fineDriveToPole(pole, -0.07)
-                        .withDeadline(new WaitCommand(7)),
+                        .withDeadline(new WaitCommand(3.0)),
                 intake.outtakeCommand(),
                 driveSubsystem.fineDriveToPole(pole, 0.15));
     }

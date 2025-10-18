@@ -107,7 +107,7 @@ public final class Constants {
     public static final double DRIVE_MAX_ANGULAR_ACCELERATION = 5.0;
 
     /* Drive PID constants (meters)*/
-    public static final double DRIVE_kP = 7.0;
+    public static final double DRIVE_kP = 9.0;
     public static final double DRIVE_kI = 0;
     public static final double DRIVE_kD = 1.5;
 
