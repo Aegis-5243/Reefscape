@@ -11,7 +11,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "2 c auto start to coral left"
+                  "pathName": "Start to reef front left"
                 }
               },
               {
@@ -30,46 +30,15 @@
           }
         },
         {
-          "type": "path",
-          "data": {
-            "pathName": "2 c coral left rotate"
-          }
-        },
-        {
           "type": "named",
           "data": {
             "name": "SourceAndIntakeLeft"
-          }
-        },
-        {
-          "type": "parallel",
-          "data": {
-            "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "2 c auto source to coral left"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "ElevatorL4Coral"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "ScoreL4L"
           }
         }
       ]
     }
   },
   "resetOdom": true,
-  "folder": null,
+  "folder": "Fridays very legal activities",
   "choreoAuto": false
 }

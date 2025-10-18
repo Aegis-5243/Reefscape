@@ -2,9 +2,11 @@
   "robotWidth": 0.826,
   "robotLength": 0.973,
   "holonomicMode": true,
-  "pathFolders": [],
+  "pathFolders": [
+    "Fridays very legal activities"
+  ],
   "autoFolders": [
-    "New Folder"
+    "Fridays very legal activities"
   ],
   "defaultMaxVel": 1.25,
   "defaultMaxAccel": 3.0,

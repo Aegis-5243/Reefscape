@@ -1,0 +1,44 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Start to reef back"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "ElevatorL4Coral"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "ScoreL4H"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "ElevatorLoading"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": "Fridays very legal activities",
+  "choreoAuto": false
+}

@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.379195205479452,
-        "y": 2.4172517123287673
+        "x": 3.846575342465753,
+        "y": 2.086686643835617
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.295052083333332,
-        "y": 1.7749131944444434
+        "x": 3.762432220319633,
+        "y": 1.4443481259512931
       },
       "isLocked": false,
       "linkedName": "Right back reef"
@@ -53,7 +53,7 @@
   "folder": null,
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 119.99999999999999
+    "rotation": 73.81079374297309
   },
   "useDefaultConstraints": true
 }
