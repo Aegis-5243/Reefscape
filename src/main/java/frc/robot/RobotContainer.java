@@ -31,6 +31,7 @@ import edu.wpi.first.wpilibj2.command.ConditionalCommand;
 import edu.wpi.first.wpilibj2.command.DeferredCommand;
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import frc.robot.arm.Arm;
@@ -333,7 +334,8 @@ public class RobotContainer {
         return new SequentialCommandGroup(
                 driveSubsystem.fineDriveToPole(pole, 0.15),
                 intake.backupCoralCommand(),
-                driveSubsystem.fineDriveToPole(pole, -0.1),
+                driveSubsystem.fineDriveToPole(pole, -0.07)
+                        .withDeadline(new WaitCommand(7)),
                 intake.outtakeCommand(),
                 driveSubsystem.fineDriveToPole(pole, 0.15));
     }

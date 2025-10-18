@@ -316,7 +316,7 @@ public class DriveSubsystem extends SubsystemBase {
                 this::getPose,
                 this::resetPose,
                 this::getChassisSpeeds,
-                this::drive,
+                (ChassisSpeeds speeds) -> drive(speeds),
                 new PPHolonomicDriveController(
                         new PIDConstants(
                                 UtilFunctions.getSettingSub("Align/kP",
@@ -366,10 +366,12 @@ public class DriveSubsystem extends SubsystemBase {
         // isInAlign = false;
         // isInPath = false;
         // })
+        double maxSpeed = 2.5;
+        double maxAngularSpeed = 4.7;
         return run(() -> {
-            drive(new ChassisSpeeds(translationX.getAsDouble() * Constants.DRIVE_MAX_SPEED,
-                    -translationY.getAsDouble() * Constants.DRIVE_MAX_SPEED,
-                    -angularRotationX.getAsDouble() * Constants.DRIVE_MAX_ANGULAR_SPEED));
+            drive(new ChassisSpeeds(translationX.getAsDouble() * maxSpeed,
+                    -translationY.getAsDouble() * maxSpeed,
+                    -angularRotationX.getAsDouble() * maxAngularSpeed), maxSpeed, maxAngularSpeed);
             isInAlign = false;
             isInPath = false;
         })
@@ -414,15 +416,19 @@ public class DriveSubsystem extends SubsystemBase {
     }
 
     public void drive(ChassisSpeeds speeds) {
+        drive(speeds, Constants.DRIVE_MAX_SPEED, Constants.DRIVE_MAX_ANGULAR_SPEED);
+    }
+
+    public void drive(ChassisSpeeds speeds, double maxSpeed, double maxAngularSpeed) {
         double absSpeed = Math.sqrt(speeds.vxMetersPerSecond * speeds.vxMetersPerSecond
                 + speeds.vyMetersPerSecond * speeds.vyMetersPerSecond);
 
-        if (absSpeed > Constants.DRIVE_MAX_SPEED * Constants.DRIVE_MAX_SPEED) {
-            speeds.vxMetersPerSecond *= Constants.DRIVE_MAX_SPEED / Math.sqrt(absSpeed);
-            speeds.vyMetersPerSecond *= Constants.DRIVE_MAX_SPEED / Math.sqrt(absSpeed);
+        if (absSpeed > maxSpeed * maxSpeed) {
+            speeds.vxMetersPerSecond *= maxSpeed / Math.sqrt(absSpeed);
+            speeds.vyMetersPerSecond *= maxSpeed / Math.sqrt(absSpeed);
         }
-        if (Math.abs(speeds.omegaRadiansPerSecond) > Constants.DRIVE_MAX_ANGULAR_SPEED) {
-            speeds.omegaRadiansPerSecond = Constants.DRIVE_MAX_ANGULAR_SPEED
+        if (Math.abs(speeds.omegaRadiansPerSecond) > maxAngularSpeed) {
+            speeds.omegaRadiansPerSecond = maxAngularSpeed
                     * Math.signum(speeds.omegaRadiansPerSecond);
         }
 

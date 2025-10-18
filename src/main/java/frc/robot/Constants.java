@@ -98,7 +98,7 @@ public final class Constants {
     public static final Distance TRACK_HEIGHT = Units.Inches.of(20.3599);
 
     /** Maximum drive speed in meters per second. */
-    public static final double DRIVE_MAX_SPEED = 1.25;
+    public static final double DRIVE_MAX_SPEED = 1.35;
     /** Maximum drive acceleration in meters per second squared. */
     public static final double DRIVE_MAX_ACCELERATION = 2.0;
     /** Maximum drive angular speed in radians per second. */
@@ -107,7 +107,7 @@ public final class Constants {
     public static final double DRIVE_MAX_ANGULAR_ACCELERATION = 5.0;
 
     /* Drive PID constants (meters)*/
-    public static final double DRIVE_kP = 6.0;
+    public static final double DRIVE_kP = 7.0;
     public static final double DRIVE_kI = 0;
     public static final double DRIVE_kD = 1.5;
 

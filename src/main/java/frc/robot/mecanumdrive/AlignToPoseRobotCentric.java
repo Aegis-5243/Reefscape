@@ -26,15 +26,16 @@ public class AlignToPoseRobotCentric extends Command {
     DoubleSubscriber kD = UtilFunctions.getSettingSub("Align/kD", Constants.DRIVE_kD);
 
     DoubleSubscriber rkP = UtilFunctions.getSettingSub("Align/rkP", Constants.DRIVE_ROTATE_kP);
-    DoubleSubscriber rkI = UtilFunctions.getSettingSub("Align/rkI", Constants.DRIVE_ROTATE_kI); // TODO: restore default preference
+    DoubleSubscriber rkI = UtilFunctions.getSettingSub("Align/rkI", Constants.DRIVE_ROTATE_kI); // TODO: restore default
+                                                                                                // preference
     DoubleSubscriber rkD = UtilFunctions.getSettingSub("Align/rkD", Constants.DRIVE_ROTATE_kD);
 
     public AlignToPoseRobotCentric(DriveSubsystem swerve, Pose2d pose) {
-        this(swerve, pose, 6, 1.2);
+        this(swerve, pose, 6, 1.5);
     }
 
     public AlignToPoseRobotCentric(DriveSubsystem swerve, Pose2d pose, int endCounts) {
-        this(swerve, pose, endCounts, 1.2);
+        this(swerve, pose, endCounts, 1.5);
     }
 
     public AlignToPoseRobotCentric(DriveSubsystem swerve, Pose2d pose, int endCounts, double errorDist) {
@@ -44,8 +45,11 @@ public class AlignToPoseRobotCentric extends Command {
         this.maxErrorLimit = errorDist;
         noSpeeds = new ChassisSpeeds();
 
+        double yMod = 1.5;
+
         xController = new PIDController(kP.getAsDouble(), kI.getAsDouble(), kD.getAsDouble()); // Vertical movement
-        yController = new PIDController(kP.getAsDouble(), kI.getAsDouble(), kD.getAsDouble()); // Horitontal movement
+        yController = new PIDController(kP.getAsDouble() * yMod, kI.getAsDouble(), kD.getAsDouble()); // Horizontal
+                                                                                                      // movement
         rotController = new PIDController(rkP.getAsDouble(), rkI.getAsDouble(), rkD.getAsDouble()); // Rotation
         rotController.enableContinuousInput(-180, 180);
 
@@ -60,7 +64,7 @@ public class AlignToPoseRobotCentric extends Command {
         // yController.setSetpoint(pose.getY());
         yController.setSetpoint(0);
         yController.setTolerance(Units.inchesToMeters(0.9));
-        
+
         this.setName("Align to pose (RC) " + pose);
     }
 
@@ -103,8 +107,9 @@ public class AlignToPoseRobotCentric extends Command {
 
         // calculate if we are at goal
         // error was 0.8" X, 1.1" Y, or 1.36" total
-        double distError = Math.sqrt((xError * xError) + (yError * yError));
-        if (Math.abs(rotError) < 2 && distError < maxErrorLimit) {
+        double distError = Math.max((xError * xError), (yError * yError));
+        // double distError = (xError * xError) + (yError * yError);
+        if (Math.abs(rotError) < 3 && distError < maxErrorLimit * maxErrorLimit) {
             counts++;
         } else {
             // either decrement the count or make it zero
